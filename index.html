@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Audio Player</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('img/background.png');
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 800px;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 24px;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            color: black;
+            background: #f001ad;
+            outline: black;
+            outline-style: solid;
+            outline-color: black;
+            transition: transform 0.15s ease, background 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: #357ab7;
+        }
+
+        button:active {
+            transform: scale(1.05);
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="button-container">
+        <button onclick="playRandom('A')">Mario</button>
+        <button onclick="playRandom('B')">Kevin</button>
+    </div>
+
+    <!-- <button onclick="debugPlayA1()">A1</button> -->
+
+    <script>
+        const soundsA = [
+            "audio/A1.mp3",
+            "audio/A2.mp3",
+            "audio/A3.mp3",
+            "audio/A4.mp3",
+            "audio/A5.mp3"
+        ];
+
+        const soundsB = [
+            "audio/B1.mp3",
+            "audio/B2.mp3",
+            "audio/B3.mp3",
+            "audio/B4.mp3",
+            "audio/B5.mp3"
+        ];
+
+        function playRandom(group) {
+            const sounds = group === 'A' ? soundsA : soundsB;
+            const randomIndex = Math.floor(Math.random() * sounds.length);
+            const audio = new Audio(sounds[randomIndex]);
+            audio.play();
+        }
+
+        function debugPlayA1() {
+            const audio = new Audio(sounds[0]);
+            audio.play();
+        }
+
+
+    </script>
+
+</body>
+</html>
